@@ -1,19 +1,28 @@
 import unittest
+
 from EmotionDetection.emotion_detection import emotion_detector
 
+
 class TestEmotionDetector(unittest.TestCase):
-    def test_emotion_detector(self):
-        cases = [
-            ("I am glad this happened", "joy"),
-            ("I am really mad about this", "anger"),
-            ("I feel disgusted just hearing about this", "disgust"),
-            ("I am so sad about this", "sadness"),
-            ("I am really afraid that this will happen", "fear"),
-        ]
-        for statement, expected in cases:
-            with self.subTest(statement=statement):
-                result = emotion_detector(statement)
-                self.assertEqual(result["dominant_emotion"], expected)
+    def test_joy(self):
+        result = emotion_detector("I am glad this happened")
+        self.assertEqual(result["dominant_emotion"], "joy")
+
+    def test_anger(self):
+        result = emotion_detector("I am really mad about this")
+        self.assertEqual(result["dominant_emotion"], "anger")
+
+    def test_disgust(self):
+        result = emotion_detector("I feel disgusted just hearing about this")
+        self.assertEqual(result["dominant_emotion"], "disgust")
+
+    def test_sadness(self):
+        result = emotion_detector("I am so sad about this")
+        self.assertEqual(result["dominant_emotion"], "sadness")
+
+    def test_fear(self):
+        result = emotion_detector("I am really afraid that this will happen")
+        self.assertEqual(result["dominant_emotion"], "fear")
 
 
 if __name__ == "__main__":
