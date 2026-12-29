@@ -1,5 +1,10 @@
 """Aplicación Flask para detección de emociones."""
+import sys
+import unittest
+
 from flask import Flask, render_template, request
+
+import test_emotion_detection
 from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask("Emotion Detector")
@@ -28,5 +33,15 @@ def render_index_page():
     """Muestra la página principal."""
     return render_template("index.html")
 
+def run_unit_tests():
+    """Ejecuta las pruebas unitarias y devuelve True si todas pasan."""
+    suite = unittest.defaultTestLoader.loadTestsFromModule(test_emotion_detection)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return result.wasSuccessful()
+
+
 if __name__ == "__main__":
+    if not run_unit_tests():
+        print("Las pruebas unitarias fallaron. La aplicación no se iniciará.")
+        sys.exit(1)
     app.run(host="0.0.0.0", port=5000)
